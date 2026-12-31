@@ -256,13 +256,13 @@ def rename_entity(
     new_name: str | None,
 ) -> dict[str, Any]:
     """Rename entity."""
-    frame = {
+    frame: dict[str, Any] = {
         "type": hass.WS_TYPE_ENTITY_REGISTRY_UPDATE,
         "entity_id": entity_id,
     }
 
-    if new_name:
-        frame["name"] = new_name
+    if new_name is not None:
+        frame["name"] = new_name or None
     if new_id:
         frame["new_entity_id"] = new_id
 

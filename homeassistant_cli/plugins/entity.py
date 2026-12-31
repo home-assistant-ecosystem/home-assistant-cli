@@ -150,10 +150,10 @@ def assign(
 )
 @pass_context
 def rename(ctx, old_id, new_id, name):
-    """Rename a entity."""
+    """Rename an entity. Pass --name "" to restore its default name."""
     ctx.auto_output("data")
 
-    if not new_id and not name:
+    if not new_id and name is None:
         _LOGGING.error("Need to at least specify either a new id or new name")
         sys.exit(1)
 
